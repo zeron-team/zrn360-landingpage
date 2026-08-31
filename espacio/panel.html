@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi espacio — ZRN360°</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <style>
+    @media (max-width: 640px) {
+      #selectorCalc .pp-grid.c2, #selectorLegacy .pp-grid.c2 { grid-template-columns: 1fr; }
+      #cartSummary { position: sticky; bottom: 0; z-index: 10; background: #0E172B; border-color: rgba(34,211,238,.35); box-shadow: 0 -8px 24px rgba(0,0,0,.45); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="util-bar">
+      <div class="container">
+        <span class="markets">Espacio de clientes ZRN360°</span>
+        <div class="util-right">
+          <a href="https://zeron360.net/app/login" target="_blank" rel="noopener">Ingresar a la plataforma</a>
+        </div>
+      </div>
+    </div>
+    <div class="container mainbar">
+      <a class="brand" href="/" aria-label="ZRN360° — Inicio">
+        <img src="/assets/img/logo-wordmark-light.svg" alt="ZRN360°" width="150" height="32" />
+      </a>
+      <div class="header-ctas">
+        <button class="pp-btn danger" id="logoutBtn" style="padding:12px 18px;font-size:13px">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pp-main">
+    <div id="notice" class="pp-notice err" hidden></div>
+
+    <section class="pp-card" id="summaryCard" style="margin-bottom:24px">
+      <h2 id="summaryTitle" style="font-family:var(--font-display);font-size:22px;font-weight:800;color:#fff;margin-bottom:16px">Tu servicio</h2>
+      <p class="pp-eyebrow">Espacio de clientes</p>
+      <h1 class="pp-title" id="tName">—</h1>
+      <div id="planBadge" style="margin:6px 0 10px"></div>
+      <p class="pp-meta" id="tExpires" style="font-size:13px;color:var(--muted);margin-bottom:2px"></p>
+      <p class="pp-meta" id="tCycle" style="font-size:13px;color:var(--muted)"></p>
+    </section>
+
+    <section class="pp-card" style="margin-bottom:24px">
+      <h2 id="whatTitle" style="font-family:var(--font-display);font-size:22px;font-weight:800;color:#fff;margin-bottom:16px">Lo que tenés contratado</h2>
+      <ul id="itemsList"></ul>
+      <div class="pp-meta" id="modulesDetail" style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:13px;color:var(--muted)" hidden></div>
+    </section>
+
+    <section class="pp-card" style="margin-bottom:24px">
+      <h2 id="changeTitle" style="font-family:var(--font-display);font-size:22px;font-weight:800;color:#fff;margin-bottom:16px">Cambiar mi servicio</h2>
+
+      <div id="selectorCalc" hidden>
+        <div class="pp-grid c2" id="planCards" style="margin-bottom:16px"></div>
+        <div class="pp-grid c2" id="extrasBlock" style="margin-bottom:16px">
+          <div class="field" style="margin-bottom:0">
+            <span class="pp-label" id="calcUsersLabel">+ Usuarios</span>
+            <input type="number" class="pp-input" id="calcUsersQty" min="0" value="0" />
+            <span class="pp-meta" id="calcUsersHint" style="display:block;font-size:12px;color:var(--muted);margin-top:6px"></span>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <span class="pp-label" id="calcCompaniesLabel">+ Empresas</span>
+            <input type="number" class="pp-input" id="calcCompaniesQty" min="0" value="0" />
+            <span class="pp-meta" id="calcCompaniesHint" style="display:block;font-size:12px;color:var(--muted);margin-top:6px"></span>
+          </div>
+        </div>
+        <div id="customModules" hidden style="margin-bottom:16px">
+          <p class="pp-label" id="modsTitle">Módulos</p>
+          <p class="pp-meta" id="customModsHint" style="font-size:12px;color:var(--muted);margin:0 0 12px">Si pasás de un combo a personalizado, conservás solo los módulos que marques.</p>
+          <div class="pp-grid c2" id="calcModuleChecks"></div>
+        </div>
+        <div class="pp-card" id="cartSummary" style="background:rgba(255,255,255,.03);border-color:rgba(34,211,238,.25)">
+          <h3 id="cartTitle" style="font-family:var(--font-display);font-size:16px;font-weight:800;color:#fff;margin-bottom:8px">Resumen</h3>
+          <ul id="calcCartLines"></ul>
+          <p class="pp-total" style="border-top:1px solid var(--line);margin-top:10px;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:#fff">
+            <span id="totalLabel">Total:</span>
+            <span><strong id="calcCartTotal" style="font-family:var(--font-mono);font-size:24px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums">—</strong> <span style="color:var(--muted)">USD</span> <span id="calcTotalLocal" style="font-size:13px;color:var(--muted);font-family:var(--font-mono);font-variant-numeric:tabular-nums"></span></span>
+          </p>
+          <button class="pp-btn primary" id="calcPayBtn" type="button" style="width:100%;justify-content:center;padding:13px 20px;font-size:14px;border-radius:12px;margin-top:12px">Pagar con Mercado Pago</button>
+          <p class="pp-meta" id="payNote" style="font-size:12px;color:var(--muted);margin-top:10px">Cambiar de plan renueva 30 días. Adicionales no modifican el vencimiento.</p>
+        </div>
+      </div>
+
+      <div id="selectorLegacy" hidden>
+        <div class="pp-grid c2">
+          <div class="pp-card">
+            <p style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">Más usuarios</p>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px" id="upUserPrice">—</p>
+            <div style="display:flex;gap:10px;align-items:center">
+              <input type="number" class="pp-input" id="upUsersQty" min="1" value="1" style="max-width:90px" />
+              <button class="pp-btn primary" id="payUsers">Pagar con Mercado Pago</button>
+            </div>
+          </div>
+          <div class="pp-card">
+            <p style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">Más proyectos</p>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px" id="upProjPrice">—</p>
+            <div style="display:flex;gap:10px;align-items:center">
+              <input type="number" class="pp-input" id="upProjQty" min="1" value="1" style="max-width:90px" />
+              <button class="pp-btn primary" id="payProjects">Pagar con Mercado Pago</button>
+            </div>
+          </div>
+          <div class="pp-card">
+            <p style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">Comprar tokens de IA</p>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Packs de tokens para tus asistentes IA</p>
+            <div style="display:flex;gap:10px;align-items:center">
+              <select class="pp-input" id="upTokensSel" style="flex:1"></select>
+              <button class="pp-btn primary" id="payTokens">Pagar con Mercado Pago</button>
+            </div>
+          </div>
+          <div class="pp-card">
+            <p style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px">Cambiar de plan</p>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Más usuarios, proyectos y módulos</p>
+            <div style="display:flex;gap:10px;align-items:center">
+              <select class="pp-input" id="upPlanSel" style="flex:1"></select>
+              <button class="pp-btn primary" id="payPlan">Pagar con Mercado Pago</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp-card" style="margin-bottom:24px">
+      <h2 id="historyTitle" style="font-family:var(--font-display);font-size:22px;font-weight:800;color:#fff;margin-bottom:16px">Historial de compras</h2>
+      <div id="purchasesList" style="overflow-x:auto"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center">
+        <span>© <span id="year">2026</span> ZRN360° — Espacio de clientes</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/space.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

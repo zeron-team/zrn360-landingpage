@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contratar ZRN360° — Empezá hoy</title>
+  <meta name="description" content="Contratá ZRN360°: elegí tu plan, sumá usuarios, empresas y módulos, y pagá con Mercado Pago." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="util-bar">
+      <div class="container">
+        <span class="markets">Contratación de servicio ZRN360°</span>
+        <div class="util-right">
+          <a class="lang" href="/en/hire/" hreflang="en" lang="en">EN</a>
+          <a href="/espacio/">Espacio de clientes</a>
+        </div>
+      </div>
+    </div>
+    <div class="container mainbar">
+      <a class="brand" href="/" aria-label="ZRN360° — Inicio"><img src="/assets/img/logo-wordmark-light.svg" alt="ZRN360°" width="150" height="32" /></a>
+      <nav class="nav">
+        <a href="/">Inicio</a>
+        <a href="/precios/">Precios</a>
+        <a href="/partners/">Partners</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" style="padding-bottom:56px">
+      <div class="container">
+        <p class="eyebrow">Contratación</p>
+        <h1 class="display" style="font-size:clamp(30px,4vw,44px);margin-top:14px;color:#fff">Empezá con ZRN360° en minutos</h1>
+        <p class="lede">Elegí tu plan, completá los datos de tu empresa y pagá con Mercado Pago. Al aprobarse el pago se crea tu servicio y entrás con el email y la contraseña que definas acá.</p>
+      </div>
+    </section>
+
+    <section class="section light" aria-labelledby="form-title">
+      <div class="container" style="max-width:960px">
+        <form id="signupForm" class="form-card">
+          <h2 class="display" id="form-title" style="font-size:26px;color:#fff;margin-bottom:18px">1 · Tus datos</h2>
+          <div class="pp-grid c2" style="margin-bottom:22px">
+            <div class="field">
+              <label for="company_name">Nombre de tu empresa</label>
+              <input id="company_name" name="company_name" type="text" required minlength="2" autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="email">Email del administrador</label>
+              <input id="email" name="email" type="email" required autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="password">Contraseña (mínimo 8 caracteres)</label>
+              <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password" />
+            </div>
+          </div>
+
+          <h2 class="display" style="font-size:26px;color:#fff;margin-bottom:18px">2 · Elegí tu plan</h2>
+          <div id="comboCards" class="pp-grid" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:22px">
+            <label class="pp-plan-card pp-card" style="display:block;cursor:pointer">
+              <input type="radio" name="plan" value="custom" style="margin-bottom:10px" />
+              <b style="display:block;font-size:17px;font-weight:800;color:#fff">Personalizado</b>
+              <span class="plan-desc" style="display:block;font-size:13px;color:var(--muted);margin-top:4px">Armalo por usuarios, empresas y módulos</span>
+              <span class="plan-price" style="display:block;font-family:var(--font-mono);color:var(--blue);margin-top:8px">—</span>
+            </label>
+          </div>
+
+          <div class="field" style="margin-bottom:22px">
+            <label>Ciclo</label>
+            <div style="display:flex;flex-wrap:wrap;gap:20px">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="cycle" value="monthly" checked /> Mensual</label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="cycle" value="annual" /> Anual (pagás 10 meses)</label>
+            </div>
+          </div>
+
+          <div id="customBlock" style="display:none">
+            <div class="pp-grid c2" style="margin-bottom:22px">
+              <div class="field">
+                <label for="extra_users" id="extraUsersLabel">Usuarios</label>
+                <input id="extra_users" name="extra_users" type="number" min="1" value="3" />
+              </div>
+              <div class="field">
+                <label for="extra_companies" id="extraCompaniesLabel">Empresas</label>
+                <input id="extra_companies" name="extra_companies" type="number" min="1" value="1" />
+              </div>
+            </div>
+            <p style="font-size:15px;font-weight:700;color:#fff;margin:0 0 12px">Módulos</p>
+            <div class="pp-grid c3" id="moduleCheckboxes" style="margin-bottom:22px"></div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid var(--line);padding-top:20px">
+            <p style="font-size:15px;color:var(--muted)">Total: <strong style="font-family:var(--font-mono);color:#fff" id="signupTotal">—</strong> USD <span id="signupTotalArs">≈ tu moneda local —</span></p>
+            <button class="btn btn-primary" type="submit" style="justify-content:center">Pagar con Mercado Pago</button>
+          </div>
+          <div class="form-msg" id="signupMsg"></div>
+        </form>
+        <p style="margin-top:16px;font-size:13px;color:var(--muted)">Al aprobarse el pago (generalmente al instante) se crea tu servicio. Después ingresá en <a href="/espacio/" style="color:var(--blue)">Espacio de clientes</a> con el email y la contraseña que elegiste.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center">
+        <span>© <span id="year">2026</span> ZRN360° — Contratación</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/signup.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

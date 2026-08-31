@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200" role="img" aria-label="ZRN360° logo">
+  <defs>
+    <linearGradient id="orbitGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <style type="text/css">
+      .wm-l {
+        font-family: 'Plus Jakarta Sans', 'Hanken Grotesk', 'Inter', system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 150px;
+        fill: #FFFFFF;
+        letter-spacing: -4px;
+      }
+    </style>
+  </defs>
+
+  <text x="20" y="142" class="wm-l">ZRN</text>
+
+  <g transform="translate(360, 100)">
+    <circle r="66" fill="none" stroke="url(#orbitGradLight)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="47" cy="-47" r="10" fill="#FBBF24"/>
+  </g>
+
+  <text x="440" y="142" class="wm-l">360°</text>
+</svg>

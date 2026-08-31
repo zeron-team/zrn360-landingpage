@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Partners — ZRN360°</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div class="pp-shell">
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="/" aria-label="ZRN360° — Inicio">
+          <img src="/assets/img/logo-icon.svg" alt="ZRN360°" width="30" height="30" />
+          <span>Portal de Partners</span>
+        </a>
+        <nav class="nav" style="display:flex">
+          <div style="text-align:right;min-width:0">
+            <p style="font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="pHello">Hola</p>
+            <p style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="pCompany"></p>
+          </div>
+          <button class="pp-btn danger" id="logoutBtn">Cerrar sesión</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="pp-main">
+      <div class="pp-head">
+        <div>
+          <p class="pp-eyebrow">Centro de recursos</p>
+          <h1 class="pp-title" id="ppTitle">Documentos</h1>
+          <p class="pp-sub" id="ppSub">Material exclusivo para partners de ZRN360°.</p>
+        </div>
+        <div class="pp-seg">
+          <button data-tab="docs" class="on">Documentos</button>
+          <button data-tab="calc">🧮 Calculadora</button>
+          <button data-tab="admin" id="tabAdmin" style="display:none">🛡 Gestión</button>
+        </div>
+      </div>
+
+      <div id="notice" class="pp-notice err" style="display:none"></div>
+      <div id="adminNotice" class="pp-notice ok" style="display:none"></div>
+
+      <!-- ═══ DOCUMENTOS ═══ -->
+      <section id="tab-docs">
+        <div id="docsLoading" class="pp-empty" style="display:none">Cargando…</div>
+        <div id="docsEmpty" class="pp-empty" style="display:none">Todavía no hay documentos disponibles.</div>
+        <div id="docsGrid" class="pp-doc-grid"></div>
+      </section>
+
+      <!-- ═══ CALCULADORA ═══ -->
+      <section id="tab-calc" style="display:none">
+        <div id="calcLoading" class="pp-empty" style="display:none">Cargando configuración…</div>
+        <div id="calcWrap" class="pp-calc" style="display:none">
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div class="pp-card">
+              <p class="pp-label">Modalidad</p>
+              <div class="pp-seg" style="width:100%">
+                <button data-mode="complete" class="on" style="flex:1;justify-content:center">Completo</button>
+                <button data-mode="modules" style="flex:1;justify-content:center">Por módulos</button>
+              </div>
+            </div>
+
+            <div class="pp-card" id="modulesCard" style="display:none">
+              <p class="pp-label">Módulos</p>
+              <div class="pp-grid c3" id="modulesList"></div>
+            </div>
+
+            <div class="pp-grid c2">
+              <div class="pp-card">
+                <p class="pp-label">Usuarios</p>
+                <input type="number" class="pp-input" id="calcUsers" min="1" value="5" />
+                <p class="pp-note" id="calcUsersNote" style="margin-top:8px">Mínimo 5.</p>
+              </div>
+              <div class="pp-card">
+                <p class="pp-label">Empresas</p>
+                <input type="number" class="pp-input" id="calcCompanies" min="1" value="1" />
+                <p class="pp-note" style="margin-top:8px">Mínimo 1.</p>
+              </div>
+            </div>
+
+            <div class="pp-card">
+              <p class="pp-label">Facturación</p>
+              <div class="pp-seg" style="width:100%">
+                <button data-billing="monthly" class="on" style="flex:1;justify-content:center">Mensual</button>
+                <button data-billing="annual" style="flex:1;justify-content:center">Anual</button>
+              </div>
+            </div>
+
+            <div class="pp-card">
+              <p class="pp-label">Implementación</p>
+              <div id="implList" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="pp-card hl pp-sticky">
+              <p class="pp-label" style="color:var(--cyan)">Resultado</p>
+              <div id="quoteRows"></div>
+              <div class="pp-commission">
+                <p class="pp-label" style="color:var(--amber);margin-bottom:8px">Tu comisión estimada</p>
+                <p class="big" id="commissionTotal">$0.00</p>
+                <p class="pp-note" id="commissionDetail" style="margin-top:8px;color:var(--text)"></p>
+              </div>
+              <p class="pp-note">Implementación es un mínimo sujeto a análisis. Los valores son USD.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ GESTIÓN (admin) ═══ -->
+      <section id="tab-admin" style="display:none">
+        <div class="pp-seg sub" style="margin-bottom:26px">
+          <button data-atab="docs" class="on">Documentos</button>
+          <button data-atab="accounts">Cuentas</button>
+          <button data-atab="precios">Precios</button>
+        </div>
+
+        <div id="adminLoading" class="pp-empty" style="display:none">Cargando gestión…</div>
+
+        <div id="atab-docs">
+          <div class="pp-card" style="margin-bottom:20px">
+            <p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:12px">Cargar documento PDF</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <input type="text" id="uploadName" class="pp-input" placeholder="Nombre del documento (opcional)" style="flex:1;min-width:200px" />
+              <input type="file" id="uploadFile" accept="application/pdf,.pdf" style="display:none" />
+              <button class="pp-btn primary" id="uploadBtn">⬆ Seleccionar PDF</button>
+            </div>
+            <p class="pp-note" style="margin-top:10px">Solo .pdf · máximo 10 MB · los partners lo ven al instante.</p>
+          </div>
+          <div id="adminDocsList" style="display:flex;flex-direction:column;gap:12px"></div>
+        </div>
+
+        <div id="atab-accounts" style="display:none">
+          <div id="newPasswordBox" style="display:none;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.08);border-radius:16px;padding:20px;margin-bottom:20px">
+            <p style="font-size:14px;font-weight:700;color:var(--amber);margin-bottom:6px">Nueva contraseña para <span id="newPasswordEmail"></span></p>
+            <p style="font-size:12px;color:var(--text);margin-bottom:8px">Mostrala una sola vez y pasásela por un canal seguro.</p>
+            <code class="pp-code" id="newPasswordValue"></code>
+          </div>
+          <div id="accountsList" style="display:flex;flex-direction:column;gap:12px"></div>
+        </div>
+
+        <div id="atab-precios" style="display:none">
+          <div class="pp-card">
+            <p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px">Configuración de precios</p>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:20px">Los cambios impactan al instante en la calculadora de todos los partners.</p>
+            <div class="pp-grid c3" id="preciosFields"></div>
+            <div style="margin-top:22px">
+              <p class="pp-label">Fees de implementación (USD)</p>
+              <div class="pp-grid c3" id="preciosFees"></div>
+            </div>
+            <div style="margin-top:22px;display:flex;justify-content:flex-end">
+              <button class="pp-btn primary" id="savePrecios">✓ Guardar precios</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="justify-content:center">
+          <span>© 2026 Zeron Team · Powered by ZRN360°</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal de descargas -->
+  <div class="pp-modal" id="dlModal" style="display:none">
+    <div class="pp-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:800;color:#fff">Descargas de <span id="dlEmail"></span></h3>
+        <button class="pp-btn" id="dlClose">✕</button>
+      </div>
+      <div id="dlBody"></div>
+    </div>
+  </div>
+
+  <script>const API_BASE = "https://zrn360.io/api/v1";</script>
+  <script src="/assets/js/portal.js" defer></script>
+</body>
+</html>

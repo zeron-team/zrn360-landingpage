@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clientes y suscripciones — ZRN360°</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <style>
+    #adminForm input[type="text"],
+    #adminForm input[type="number"] {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .combo-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .combo-key-input {
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: lowercase;
+      color: var(--cyan); background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+      padding: 7px 10px; width: 180px;
+    }
+    .combo-del { margin-left: auto; padding: 8px 14px; font-size: 12px; }
+    .combo-del.confirm { background: #ef4444; border-color: #ef4444; color: #fff; }
+    .combo-edit .invalid, #adminForm .invalid { border-color: #ef4444 !important; outline: 1px solid rgba(239,68,68,.4); }
+
+    .console-tabs { display: flex; gap: 8px; margin: 18px 0 22px; border-bottom: 1px solid var(--line); }
+    .console-tab {
+      font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--muted);
+      background: none; border: none; border-bottom: 2px solid transparent; padding: 10px 16px; cursor: pointer;
+    }
+    .console-tab.active { color: #fff; border-bottom-color: var(--cyan); }
+
+    .clients-summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .clients-summary .stat {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px;
+    }
+    .clients-summary .stat b {
+      display: block; font-family: var(--font-mono); font-size: 22px; color: #fff; font-variant-numeric: tabular-nums;
+    }
+    .clients-summary .stat span { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+
+    #clientsTable td { font-size: 13px; }
+    #clientsTable .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .toggle-btn { padding: 7px 12px; font-size: 12px; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="util-bar">
+      <div class="container">
+        <span class="markets">Clientes y suscripciones</span>
+        <div class="util-right">
+          <a href="/espacio/panel">Volver al panel</a>
+        </div>
+      </div>
+    </div>
+    <div class="container mainbar">
+      <a class="brand" href="/" aria-label="ZRN360° — Inicio">
+        <img src="/assets/img/logo-wordmark-light.svg" alt="ZRN360°" width="150" height="32" />
+      </a>
+      <div class="header-ctas">
+        <button class="pp-btn danger" id="logoutBtn" style="padding:12px 18px;font-size:13px">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pp-main">
+    <p class="pp-eyebrow">Administración</p>
+    <h1 class="pp-title" style="margin-bottom:0">Clientes y suscripciones</h1>
+
+    <div id="restrictedNotice" class="pp-notice err" hidden></div>
+
+    <div id="adminLogin" class="form-card" style="max-width:440px">
+      <p class="pp-label">Entrá con la cuenta de superadministrador.</p>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="loginPassword">Contraseña</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required />
+      </div>
+      <button class="pp-btn primary" id="loginBtn" type="button" style="width:100%;justify-content:center;padding:13px 20px;font-size:14px;border-radius:12px;margin-top:4px">Ingresar</button>
+      <div class="form-msg" id="loginMsg"></div>
+    </div>
+
+    <div id="adminConsole" hidden>
+      <nav class="console-tabs" aria-label="Secciones">
+        <button class="console-tab active" id="tabClients" type="button">Clientes</button>
+        <button class="console-tab" id="tabPlans" type="button">Planes y suscripciones</button>
+      </nav>
+
+      <section id="clientsPanel">
+        <div class="clients-summary" id="clientsSummary"></div>
+        <div class="field" style="max-width:340px;margin-bottom:14px">
+          <label for="searchInput">Buscar cliente</label>
+          <input type="text" id="searchInput" placeholder="Nombre o subdominio…" autocomplete="off" />
+        </div>
+        <div style="overflow-x:auto">
+          <table class="pp-table" id="clientsTable" style="min-width:760px">
+            <thead>
+              <tr>
+                <th>Empresa</th>
+                <th>Plan</th>
+                <th>Usuarios</th>
+                <th>Empresas</th>
+                <th>Vencimiento</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="clientsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="plansPanel" hidden>
+        <form id="adminForm" class="form-card" style="max-width:760px">
+          <div class="pp-grid c2">
+            <div class="field"><label for="fRate">TC (ARS por USD)</label><input type="text" inputmode="decimal" autocomplete="off" id="fRate" required /></div>
+            <div class="field"><label for="fUser">Usuario (USD/mes)</label><input type="text" inputmode="decimal" autocomplete="off" id="fUser" required /></div>
+            <div class="field"><label for="fCompany">Empresa (USD/mes)</label><input type="text" inputmode="decimal" autocomplete="off" id="fCompany" required /></div>
+            <div class="field"><label for="fModule">Módulo (USD/u/e/mes)</label><input type="text" inputmode="decimal" autocomplete="off" id="fModule" required /></div>
+            <div class="field"><label for="fAnnual">Meses que se cobran en el pago anual</label><input type="text" inputmode="numeric" autocomplete="off" id="fAnnual" required /></div>
+          </div>
+
+          <h2 style="font-family:var(--font-display);font-size:22px;font-weight:800;color:#fff;margin:24px 0 14px">Paquetes (combos)</h2>
+          <button class="pp-btn ghost" type="button" id="addComboBtn" style="margin-bottom:14px">+ Agregar paquete</button>
+          <div id="combosEditor"></div>
+
+          <p class="pp-meta" id="catalogInfo" style="font-size:12px;color:var(--muted);margin:2px 0 20px"></p>
+
+          <button class="pp-btn primary" type="submit" style="width:100%;justify-content:center;padding:13px 20px;font-size:14px;border-radius:12px">Guardar cambios</button>
+          <div class="form-msg" id="adminMsg"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="justify-content:center">
+        <span>© <span id="year">2026</span> ZRN360° — Clientes y suscripciones</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/space-admin.js" defer></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
